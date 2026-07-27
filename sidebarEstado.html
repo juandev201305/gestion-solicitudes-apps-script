@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+  </head>
+  <body>
+     <h3>Actualizar estado</h3>
+
+    <label for="id_solicitud">ID de solicitud:</label><br>
+    <input type="number" id="id_solicitud"><br><br>
+
+    <label for="nuevo_estado">Nuevo estado:</label><br>
+    <select id="nuevo_estado">
+      <option value="Pendiente">Pendiente</option>
+      <option value="En proceso">En proceso</option>
+      <option value="Completada">Completada</option>
+      <option value="Rechazada">Rechazada</option>
+    </select><br><br>
+
+    <button onclick="actualizar()">Actualizar</button>
+    <p id="mensaje"></p>
+    <script>
+      function actualizar() {
+        const id = document.getElementById("id_solicitud").value;
+        const estado = document.getElementById("nuevo_estado").value;
+
+        google.script.run
+          .withSuccessHandler(mostrarMensaje)
+          .withFailureHandler(mostrarError)
+          .actualizarEstadoSolicitud(id, estado);
+      }
+
+      function mostrarMensaje(respuesta) {
+        document.getElementById("mensaje").innerText = respuesta;
+      }
+
+      function mostrarError(error) {
+        document.getElementById("mensaje").innerText = "Error: " + error.message;
+      }
+  </script>
+  </body>
+</html>
